@@ -1,0 +1,56 @@
+---
+const products = [
+  { name: "BresFitness Classic Tee", price: "Price coming soon", image: "/tshirt.jpg" },
+];
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BresFitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <img src="/logo.png" alt="BresFitness" class="logo" />
+      <a href="#shop">Shop</a>
+    </header>
+
+    <section class="hero">
+      <h1>BRES<br />FITNESS</h1>
+      <p>Gear for people who show up.</p>
+      <a href="#shop" class="button">Shop the merch</a>
+    </section>
+
+    <section id="shop">
+      <h2>Merch</h2>
+      <div class="grid">
+        {products.map((p) => (
+          <article>
+            <img src={p.image} alt={p.name} />
+            <h3>{p.name}</h3>
+            <p>{p.price}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <footer>© 2027 BresFitness</footer>
+  </body>
+</html>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0d0d0f; color: #fff; font-family: Montserrat, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 6vw; }
+  .logo { height: 48px; }
+  a { color: #fff; text-decoration: none; font-weight: 600; }
+  .hero { min-height: 70vh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 2rem; }
+  h1 { font-size: clamp(3.5rem, 14vw, 9rem); font-weight: 900; line-height: 0.9; margin: 0; }
+  .button { background: #fff; color: #000; padding: 1rem 2rem; text-transform: uppercase; }
+  #shop { padding: 4rem 6vw; }
+  h2 { text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; }
+  article img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #222; }
+  footer { padding: 2rem 6vw; opacity: 0.6; }
+</style>
