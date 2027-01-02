@@ -1,0 +1,39 @@
+---
+import Store from "../layouts/Store.astro";
+import {sizes,ft,price} from "../shop.mjs";
+const image="/images/signature-floor.webp";
+---
+<Store title="Kosár | BresFitness" description="A kiválasztott méretek és darabszámok." image={image}>
+<main>
+<div class="eyebrow">BresFitness / Első kollekció</div>
+<h1>Kosár</h1>
+<p role="alert" id="error"></p>
+<noscript>A kosárhoz engedélyezd a JavaScriptet.</noscript>
+<p id="empty" hidden>A kosarad még üres.</p>
+<div id="lines" hidden>
+{sizes.map(([size])=><article hidden data-size={size}>
+<img src={image} alt="" width="90" height="112"/>
+<div><a href="/signature-tee/">Signature Tee</a><p>Fekete · {size} · {ft(price)} / db</p>
+<button data-change="-1" aria-label={size+" csökkentése"}>−</button><output></output><button data-change="1" aria-label={size+" növelése"}>+</button></div>
+<div class="end"><b></b><button aria-label={size+" törlése"} data-change="0">Törlés</button></div>
+</article>)}
+<div class="sum" aria-live="polite">Részösszeg <strong id="total"></strong></div>
+<p>Az összeg a szállítási díjat nem tartalmazza. A rendelés és a fizetés még nem elérhető.</p>
+<p>A méreteket és a darabszámokat ez a böngésző őrzi meg. A kosárba helyezés nem foglal készletet.</p>
+</div>
+<a class="button" href="/signature-tee/">Vissza a pólóhoz ↗</a>
+<a class="more" href="/gyik/">Gyakori kérdések</a>
+</main>
+</Store>
+<style>
+main{min-height:65vh;max-width:820px;margin:auto;padding:64px 5vw}
+h1{font-size:clamp(54px,7vw,86px);margin-bottom:40px}
+article:not([hidden]){display:grid;grid-template-columns:auto 1fr auto;gap:18px;border-top:1px solid #444;padding:20px 0}
+img{object-fit:cover}a:not(.button){color:inherit}article a{font-weight:bold;text-decoration:none}
+button,output{display:inline-grid;place-items:center;min-width:36px;height:40px;background:none;color:white;border:1px solid #555;font:inherit;cursor:pointer}
+output{border:none;cursor:auto}button:disabled{opacity:.35}p{font-size:14px;margin:8px 0 16px}
+.end{text-align:right}.end button{display:block;margin-left:auto;border:none;text-decoration:underline;font-size:13px;color:#ccc}
+.sum{border-top:1px solid #555;display:flex;justify-content:space-between;font-size:22px;padding-top:24px}
+.more{display:inline-block;margin:20px;font-size:14px}
+@media(max-width:480px){img{width:53px;height:72px}article:not([hidden]){gap:8px}article p,.end{font-size:12px}}
+</style>

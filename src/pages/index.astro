@@ -1,7 +1,8 @@
 ---
+import {price,ft} from "../shop.mjs";
 import Store from "../layouts/Store.astro";
 const products = [
-  { href: "/termekek/", name: "Signature Tee", detail: "BresFitness emblémás edzőpóló · első kollekció", alt: "BresFitness Signature Tee fekete edzőpóló", image: "/images/signature-floor.webp" },
+  { href: "/signature-tee/", name: "Signature Tee", detail: "BresFitness emblémás edzőpóló · első kollekció", alt: "BresFitness Signature Tee fekete edzőpóló", image: "/images/signature-floor.webp" },
   { href: "", name: "BC Training Tank", detail: "Minimalista BC emblémás edzőfelső · első kollekció", alt: "BresFitness BC Training Tank fekete ujjatlan edzőfelső", image: "/images/tank-fit.webp" },
 ];
 ---
@@ -11,8 +12,8 @@ const products = [
       <div class="hero-copy">
         <div class="eyebrow">Edzőtermi ruházat · Magyarország</div>
         <h1>A MUNKA<br/><span>LÁTSZIK.</span></h1>
-        <p>Letisztult edzőtermi ruházat azoknak, akik nem a kifogásokat keresik. A BresFitness a fegyelemről, a következetességről és a mindennapi munkáról szól.</p>
-        <div class="actions"><a class="button" href="/termekek/">Signature Tee ↗</a><a class="button outline" href="#marka">Ismerd meg a márkát</a></div>
+        <p>Egy jó edzőpóló legyen elérhető annak is, aki ma lép be először a terembe. Ezért indítottam el a BresFitnesst.</p>
+        <div class="actions"><a class="button" href="/signature-tee/">Signature Tee · {ft(price)} ↗</a><a class="button outline" href="#marka">Ismerd meg a márkát</a></div>
         
       </div>
       <div class="hero-image"><img src="/images/bresfitness-brand-hero-800.webp" srcset="/images/bresfitness-brand-hero-480.webp 480w, /images/bresfitness-brand-hero-800.webp 800w, /images/bresfitness-brand-hero-1120.webp 1120w" sizes="(max-width: 800px) 100vw, 50vw" width="800" height="1000" alt="BresFitness logós fekete edzőpólót viselő férfi egy modern edzőteremben" fetchpriority="high" loading="eager" /></div>
@@ -20,10 +21,10 @@ const products = [
     <div class="ticker"><span>FEGYELEM　✳　KÖVETKEZETESSÉG　✳　MUNKA　✳　NINCS KIFOGÁS　✳　BRESFITNESS</span></div>
     <section class="collection" id="kollekcio">
       <div class="section-head"><div><div class="eyebrow">AZ ELSŐ KOLLEKCIÓ</div><h2>KEVESEBB ZAJ.<br/>TÖBB TARTALOM.</h2></div><p>Az első darabok készülnek. Jól hordható, karakteres alapdarabok, felesleges részletek nélkül.</p></div>
-      <div class="products">{products.map((p) => <article class="product"><div class="product-image"><img src={p.image} alt={p.alt} loading="lazy" decoding="async"/></div><div class="product-info"><div><h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3><p>{p.detail}</p></div><span>{p.href ? "Megnézem ↗" : "Hamarosan"}</span></div></article>)}</div>
+      <div class="products">{products.map((p) => <article class="product"><div class="product-image"><img src={p.image} alt={p.alt} loading="lazy" decoding="async"/></div><div class="product-info"><div><h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3><p>{p.detail}</p></div><span>{p.href ? ft(price)+" ↗" : "Hamarosan"}</span></div></article>)}</div>
     </section>
     <section class="manifesto" id="marka"><div class="manifesto-inner"><div><div class="eyebrow">A BRESFITNESS SZEMLÉLETE</div><h2>NEM KELL<br/>HANGOSNAK<br/>LENNED.</h2></div><div class="manifesto-copy"><strong>A fejlődés nem egyetlen nagy pillanat. Hanem az a munka, amit akkor is elvégzel, amikor senki nem figyel.</strong><p>A BresFitness egy induló magyar fitneszruházati márka. Olyan letisztult darabokat készítünk, amelyeket edzésen és a hétköznapokban is szívesen viselsz.</p><p>Egyszerű forma. Erős karakter. Valódi munka a háttérben.</p><a class="button dark" href="#alapito">A történetünk ↗</a></div></div></section>
-    <section class="founder" id="alapito"><div class="founder-image"><img src="/images/tank-fit.webp" alt="BresFitness BC edzőfelső" loading="lazy"/></div><div class="founder-copy"><div class="eyebrow">A MÁRKA MÖGÖTT</div><h2>EGY EMBER.<br/>EGY CÉL.<br/>SOK MUNKA.</h2><p>A BresFitness személyes projektként indul. A fitnesz nem csak a ruháról szól, hanem az útról is: edzésről, fejlődésről, következetességről és arról, hogy napról napra jobbá válj.</p><p>Az első kollekciót kis szériában, saját kezűleg készített DTF mintákkal szeretném elindítani. Itt nem egy kész történetet látsz — hanem egy márka születését.</p><b class="signature">BresFitness</b></div></section>
-    <section class="closing"><div class="eyebrow">HAMAROSAN</div><h2>TALÁLKOZUNK<br/>AZ EDZŐTEREMBEN.</h2><p>Az első kollekció előkészületben van. Hamarosan további részletekkel jelentkezünk.</p><a class="button" href="/termekek/">Megnézem a pólót ↗</a></section>
+    <section class="founder" id="alapito"><div class="founder-image"><img src="/images/tank-fit.webp" alt="BresFitness BC edzőfelső" loading="lazy"/></div><div class="founder-copy"><div class="eyebrow">A MÁRKA MÖGÖTT</div><h2>EGY EMBER.<br/>EGY CÉL.<br/>SOK MUNKA.</h2><p>Csaba vagyok, a BresFitness alapítója. Azt szeretném, hogy egy jó minőségű edzőpóló beleférjen a havi bérlet mellé is.</p><p>Otthon, saját kezűleg préselem a mintát a pólókra. Így alacsonyan tudom tartani az árat, és minden egyes darabot én ellenőrzök, mielőtt becsomagolom.</p><b class="signature">Csaba · BresFitness</b></div></section>
+    <section class="closing"><div class="eyebrow">HAMAROSAN</div><h2>TALÁLKOZUNK<br/>AZ EDZŐTEREMBEN.</h2><p>Az első kollekció előkészületben van. Hamarosan további részletekkel jelentkezünk.</p><a class="button" href="/signature-tee/">Megnézem a pólót ↗</a></section>
   </main>
 </Store>

@@ -1,92 +1,21 @@
 ---
+import {price,ft} from "../shop.mjs";
 import Store from "../layouts/Store.astro";
-const shots = [
-  {src:"/images/signature-floor.webp",alt:"A fekete Signature Tee fehér mellkasi emblémával az edzőterem padlóján",label:"Póló elölről"},
-  {src:"/images/signature-fit.webp",alt:"A BresFitness alapítója a fekete Signature Tee pólóban",label:"Viselés közben"}
+const products = [
+  { href: "/signature-tee/", name: "Signature Tee", detail: "BresFitness emblémás edzőpóló · első kollekció", alt: "BresFitness Signature Tee fekete edzőpóló", image: "/images/signature-floor.webp" },
+  { href: "", name: "BC Training Tank", detail: "Minimalista BC emblémás edzőfelső · első kollekció", alt: "BresFitness BC Training Tank fekete ujjatlan edzőfelső", image: "/images/tank-fit.webp" },
 ];
-const sizes = [["S","48,5","69,5"],["M","53,5","72"],["L","56","74,5"],["XL","61","77"],["2XL","66","78,5"],["3XL","71","80"],["4XL","76","81,5"],["5XL","81","83"]];
 ---
-<Store title="Signature Tee – Fekete edzőpóló | BresFitness" description="Ismerd meg a BresFitness első fekete edzőpólóját. Klasszikus szabás, 205 g/m²-es pamut és fehér mellkasi embléma. Nézd meg viselve és keresd meg a méreted." image={shots[0].src}>
-<main>
- <div class="trail"><a href="/">Főoldal</a> / <a href="/#kollekcio">Kollekció</a> / <span>Signature Tee</span></div>
- <section class="shop">
-  <div class="gallery">
-   <div class="thumbs">{shots.map((s,i)=><button aria-label={s.label} aria-pressed={i===0?"true":"false"}><img src={s.src} alt=""/></button>)}</div>
-   <div class="stage">
-    <button id="enlarge" aria-label="Fotó nagyítása">
-     {shots.map((s,i)=><img src={s.src} alt={s.alt} hidden={i!==0} fetchpriority={i===0?'high':'auto'}/>)}
-     <span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/></svg></span>
-    </button>
-    <button id="next" aria-label="Következő fotó">→</button>
-    <small id="count" aria-live="polite">01 / 02</small>
-   </div>
-  </div>
-  <div class="info">
-   <div class="eyebrow">Első kollekció</div>
-   <h1>Signature Tee</h1>
-   <div class="color"><i></i> Fekete <span>·</span> Klasszikus szabás</div>
-   <p>Sűrű kötésű, vastagabb pamutpóló egyenes szabással. A bal mellkason kis fehér BresFitness embléma. Edzéshez és a terem utánra.</p>
-   <div class="features"><div>100%<small>pamut</small></div><div>205 g/m²<small>anyagsúly</small></div><div>DTF<small>mellkasi nyomat</small></div></div>
-   <div class="launch"><strong>Hamarosan érkezik</strong><p>Kövesd az első kollekció útját a TikTokon.</p>
-   <a class="button" href="https://www.tiktok.com/@bresfitness" target="_blank" rel="noopener noreferrer">Követem a BresFitnesst TikTokon <span>↗</span></a></div>
-   <details><summary>Mérettáblázat és méretválasztás</summary>
-    <p>Teríts ki egy jól álló pólót. Mérd meg a szélességét a hónalj alatt 1 cm-rel, a hosszát pedig a váll legmagasabb pontjától az alsó szegélyig.</p>
-    <label for="width">A pólód szélessége (cm)</label>
-    <input id="width" type="number" inputmode="decimal" min="40" max="90" step="0.1" placeholder="pl. 54" />
-    <output for="width" aria-live="polite"></output>
-    <table><thead><tr><th>Méret</th><th>Szélesség (cm)</th><th>Hossz (cm)</th></tr></thead>
-    <tbody>{sizes.map(([size,w,h])=><tr data-width={w.replace(",",".")}><th>{size}</th><td>{w}</td><td>{h}</td></tr>)}</tbody></table>
-    <p>Az alappóló gyártói méretei, ±2,5 cm eltéréssel. Az induláskor elérhető méreteket később közöljük.</p>
-   </details>
-   <details><summary>Anyag és részletek</summary><p>Fruit of the Loom Super Premium T alappóló (0610440), bordázott kerek nyakkal és válltól vállig futó megerősítéssel. A fehér mintát kézzel, hőpréssel visszük fel.</p><p>A kiterített póló képe látványterv. A szabást a viselés közben készült fotón nézheted meg.</p></details>
-   <details><summary>Kezelési útmutató</summary><p>A nyomat védelméért kifordítva, 30 °C-on mosd. Levegőn szárítsd, és ne vasald közvetlenül a mintát.</p></details>
-  </div>
- </section>
- <section class="look"><img src={shots[1].src} alt={shots[1].alt} loading="lazy"/><div><div class="eyebrow">Az alapítón</div><h2>Így áll<br/>felvéve.</h2><p>A klasszikus fazon a mellkastól a derékig egyenesen fut. A rövid ujj a felkar közepéig ér.</p><a href="/#kollekcio">Vissza a kollekcióhoz ↗</a></div></section>
-</main>
-<dialog aria-label="Nagyított termékfotó"><button id="close" aria-label="Bezárás">×</button><img alt=""/></dialog>
+<Store title="Edzőpólók és ujjatlan felsők | BresFitness" description="Az első BresFitness kollekció. Fekete pamut edzőpóló és ujjatlan edzőfelső." image={products[0].image}>
+<main><section class="collection">
+<div class="eyebrow">BresFitness / 01</div>
+<h1>Első kollekció</h1>
+<p>Válaszd ki a méreted, és mentsd el a kosaradba. A rendelés hamarosan indul.</p>
+      <div class="products">{products.map((p) => <article class="product"><div class="product-image"><img src={p.image} alt={p.alt} loading="eager" decoding="async"/></div><div class="product-info"><div><h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3><p>{p.detail}</p></div><span>{p.href ? ft(price)+" ↗" : "Hamarosan"}</span></div></article>)}</div>
+</section></main>
 </Store>
-<script>
-const buttons = [...document.querySelectorAll<HTMLButtonElement>('.thumbs button')];
-const photos = [...document.querySelectorAll<HTMLImageElement>('#enlarge img')];
-const modal = document.querySelector('dialog')!;
-const full = modal.querySelector('img')!;
-let index=0;
-function select(n:number){
- index=(n+photos.length)%photos.length;
- photos.forEach((photo,i)=>{photo.hidden=i!==index;buttons[i].setAttribute('aria-pressed',String(i===index))});
- document.querySelector('#count')!.textContent='0'+(index+1)+' / 02';
- full.src=photos[index].src;full.alt=photos[index].alt;
-}
-buttons.forEach((button,i)=>button.onclick=()=>select(i));
-document.querySelector<HTMLButtonElement>('#next')!.onclick=()=>select(index+1);
-document.querySelector<HTMLButtonElement>('#enlarge')!.onclick=()=>{select(index);modal.showModal()};
-modal.onclick=()=>modal.close();
-for(const el of [document.querySelector<HTMLElement>('.gallery')!,modal]){
- el.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}};
- let start=0;
- el.addEventListener('touchstart',e=>start=e.touches[0].clientX,{passive:true});
- el.addEventListener('touchend',e=>{const delta=start-e.changedTouches[0].clientX;if(Math.abs(delta)>50)select(index+Math.sign(delta))},{passive:true});
-}
-const input=document.querySelector<HTMLInputElement>('#width')!;
-const rows=[...document.querySelectorAll<HTMLTableRowElement>('tbody tr')];
-input.oninput=()=>{
- const width=input.valueAsNumber;
- const best=rows.reduce((a,b)=>Math.abs(+a.dataset.width!-width)<=Math.abs(+b.dataset.width!-width)?a:b);
- const valid=width>=46&&width<=83.5;
- rows.forEach(row=>row.classList.toggle('match',valid&&row===best));
- document.querySelector('output')!.textContent=!input.value?'':valid?'A legközelebbi méret szélesség alapján: '+best.cells[0].textContent+' ('+best.cells[1].textContent+' cm).':'Ez a szélesség a mérettáblázat tartományán kívül esik.';
-};
-</script>
 <style>
-main{width:min(89%,1320px);margin:auto}.trail{display:flex;gap:12px;color:#666;font-size:12px;padding:26px 0}.trail a{color:#aaa;text-decoration:none}.trail span,.trail a:hover{color:white}
-.shop{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:start}.gallery{display:grid;grid-template-columns:12% 1fr;gap:14px;position:sticky;top:98px}
-button{color:white;cursor:pointer;background:none;padding:0;border:0;font:inherit}.thumbs button{width:100%;margin-bottom:10px;border:1px solid transparent;opacity:.65;padding:3px}.thumbs button[aria-pressed=true]{border-color:#eee;opacity:1}.thumbs img,.stage img{width:100%;aspect-ratio:4/5;object-fit:cover}img:not([hidden]),#enlarge{display:block}#enlarge{width:100%;cursor:zoom-in}.stage{position:relative;background:#181818;touch-action:pan-y}.stage span,#next,#close{display:grid;place-items:center;position:absolute;right:14px;top:14px;border-radius:50%;width:42px;height:42px;background:#101010bd;font-size:23px}#next{top:calc(50% - 21px)}#count{position:absolute;left:16px;bottom:15px;letter-spacing:.14em;font-size:11px;background:#111b;padding:7px 10px;pointer-events:none}
-.info{padding:10px 0}.info h1{font-size:clamp(48px,5.6vw,86px);line-height:.98;margin:14px 0 18px;font-weight:800}.color{display:flex;gap:12px;align-items:center;font-size:14px}.color span{color:#777}.color i{border-radius:50%;width:19px;height:19px;background:black;border:1px solid #aaa;box-shadow:inset 0 0 0 3px #222}p{color:#b9b9b6;font-size:15px;line-height:1.65;margin:20px 0}
-.features{display:flex;justify-content:space-between;border-block:1px solid #303030;padding:17px 0;font:700 26px 'Barlow Condensed',Arial}.features small{display:block;font:500 12px 'DM Sans',Arial;color:#aaa;margin-top:3px}
-.launch{padding:24px 0}.launch strong{font-size:16px}.launch strong:before{content:'';display:inline-block;width:7px;height:7px;background:#edb879;border-radius:50%;margin-right:10px}.launch p,details p{font-size:14px;margin:6px 0 17px}.launch a{width:100%;gap:16px;font-size:11px;letter-spacing:.09em;padding:13px 10px}.launch span{font-size:18px}
-details{border-top:1px solid #303030;font-size:14px}details:last-child{border-bottom:1px solid #303030}summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:20px;font-weight:400}details[open] summary:after{content:'−'}input{width:100%;font:inherit;background:#161616;color:white;padding:12px;border:1px solid #555;margin:8px 0}output{display:block;color:#edc899}table{width:100%;border-collapse:collapse;text-align:left;margin:16px 0}td,th{padding:9px 5px;border-bottom:1px solid #333}.match{background:#eee;color:#111}
-.look{margin:90px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#141413}.look img{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:center 38%}.look>div{padding:6vw}.look h2{font-size:clamp(52px,6vw,92px);line-height:.92;margin:20px 0}.look a{color:white;text-underline-offset:6px;font-size:14px}
-dialog{background:transparent;padding:0;border:0;max-width:100vw;max-height:100dvh;cursor:zoom-out}dialog::backdrop{background:#070707f5}dialog img{max-width:100vw;max-height:100dvh;object-fit:contain}#close{font-size:30px}
-@media(max-width:850px){.shop{grid-template-columns:1fr;gap:18px}.gallery{position:static;display:block}.thumbs{display:none}main{width:min(92%,560px)}.trail{padding:18px 0}.look{grid-template-columns:1fr;margin:48px 0}.look>div{padding:32px}.info h1{font-size:clamp(42px,12vw,66px)}.stage img{object-fit:contain}.stage{background:#090909}.info{padding:0}.features{font-size:22px}.launch a{font-size:10px}}
+section.collection{max-width:1320px;margin:auto;padding-top:56px}
+h1{font-size:clamp(42px,7vw,94px);line-height:1}
+.products{margin-top:32px}
 </style>

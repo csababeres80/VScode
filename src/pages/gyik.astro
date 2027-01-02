@@ -1,0 +1,26 @@
+---
+import Store from "../layouts/Store.astro";
+import {ft,price} from "../shop.mjs";
+---
+<Store title="Gyakori kérdések és kapcsolat | BresFitness" description="Méretválasztás, nyomat, rendelés és kapcsolat a BresFitness alapítójával." image="/images/signature-fit.webp">
+<main>
+<div class="eyebrow">BresFitness / Segítség</div>
+<h1>Gyakori kérdések</h1>
+<details open><summary>Miért {ft(price)} a Signature Tee?</summary><p>Azt szeretném, hogy minél többen megengedhessenek maguknak egy jó edzőpólót. A kész pamutpólóra otthon, saját hőpréssel viszem fel az emblémát. Így a nyomtatás egy részét magam végzem, és minden darabot ellenőrizni tudok.</p></details>
+<details><summary>Milyen méretet válasszak?</summary><p>Teríts ki egy kedvenc pólót, és mérd meg a szélességét a hónalj alatt. Írd be az értéket a <a href="/signature-tee/#meret">mérettáblázatnál</a>, majd hasonlítsd össze a hosszát is.</p></details>
+<details><summary>Hogyan mossam a pólót?</summary><p>Fordítsd ki, mosd 30 °C-on, majd hagyd levegőn megszáradni. A nyomatot közvetlenül ne vasald.</p></details>
+<details><summary>Leadhatom már a rendelésem?</summary><p>A rendelés még nem indult el. Elsőként Magyarországon nyitunk. A választható méreteket, a szállítás díját és a fizetési módokat nyitás előtt tesszük közzé.</p></details>
+<details><summary>Hol találom a mentett pólóimat?</summary><p>Ugyanebben a böngészőben a <a href="/kosar/">kosárban</a>. A mentett tételeket a Törlés gombbal tudod eltávolítani. A böngésző webhelyadatainak törlése a kosarat is kiüríti.</p></details>
+<h2>Kapcsolat</h2>
+<p>Kérdésed van a pólóról? Írj nekem TikTokon.</p>
+<a class="button" href="https://www.tiktok.com/@bresfitness" rel="noopener noreferrer">@bresfitness ↗</a>
+</main>
+</Store>
+<style>
+main{max-width:920px;margin:auto;padding:64px 6vw}
+h1,h2{font-size:clamp(40px,6vw,78px);line-height:1;margin:24px 0 36px}
+h2{font-size:38px;margin:44px 0 12px}
+details{border-bottom:1px solid #444}
+summary{padding:21px 0;cursor:pointer;font-weight:700}
+p{margin:0 0 24px;line-height:1.7}p a{color:white}
+</style>
