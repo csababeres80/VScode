@@ -16,3 +16,16 @@ test('Refuse missing settings, invalid quantities and unavailable stock',()=>{
   assert.throws(()=>quote([m]));
   for(const lines of [[],[m,m],[{...m,qty:3}],[{...m,size:'XL'}],[{...m,qty:-1}],[{...m,sku:'tank'}]])assert.throws(()=>quote(lines,config));
 });
+test('Keep existing 2XL carts as XXL and drop unsupported sizes',()=>{
+  assert.deepEqual(parse('{"2XL":2,"3XL":1,"4XL":1,"5XL":1}'),{XXL:2});
+});
+test('Make to order only within confirmed capacity and use ready shirts first',()=>{
+  const options={deliveryFee:0,production:{M:2}};
+  assert.equal(quote([m],options).items[0].toMake,2);
+  const item=quote([m],{...options,stock:{M:1}}).items[0];
+  assert.equal(item.fromStock,1);
+  assert.equal(item.toMake,1);
+  assert.equal(item.amount,9980);
+  assert.throws(()=>quote([{...m,qty:3}],options),/UNAVAILABLE/);
+  assert.throws(()=>quote([{...m,size:'3XL'}],options),/INVALID_ITEM/);
+});

@@ -28,7 +28,7 @@ import {sizes,ft,price} from "../shop.mjs";
    <p>Sűrű kötésű, vastagabb pamutpóló egyenes szabással. A bal mellkason kis fehér BresFitness embléma. Edzéshez és a terem utánra.</p>
    <div class="features"><div>100%<small>pamut</small></div><div>205 g/m²<small>anyagsúly</small></div><div>DTF<small>mellkasi nyomat</small></div></div>
    <div class="launch">
-   <strong>Nyitás előtt</strong><p>A méretedet már elmentheted. A kosár nem foglal készletet, rendelni még nem lehet.</p>
+   <strong>Nyitás előtt</strong><p>Induláskor rendelésre készítem a pólókat. A méretedet már elmentheted a kosárba, rendelni még nem lehet.</p>
    <form id="add" hidden>
     <div class="fields"><label>Méret<select required name="size"><option value="">Válassz méretet</option>{sizes.map(([size])=><option>{size}</option>)}</select></label>
     <label>Darab<input name="qty" type="number" min="1" max="99" required value="1"/></label></div>
@@ -42,7 +42,7 @@ import {sizes,ft,price} from "../shop.mjs";
     <output for="width" aria-live="polite"></output>
     <table><thead><tr><th>Méret</th><th>Szélesség (cm)</th><th>Hossz (cm)</th></tr></thead>
     <tbody>{sizes.map(([size,w,h])=><tr data-width={w.replace(",",".")}><th>{size}</th><td>{w}</td><td>{h}</td></tr>)}</tbody></table>
-    <p>Az alappóló gyártói méretei, ±2,5 cm eltéréssel. Az induláskor elérhető méreteket később közöljük.</p>
+    <p>Az alappóló gyártói méretei, ±2,5 cm eltéréssel. Az XXL méret a gyártó 2XL jelölésének felel meg.</p>
    </details>
    <details><summary>Anyag és részletek</summary><p>Fruit of the Loom Super Premium T alappóló (0610440), bordázott kerek nyakkal és válltól vállig futó megerősítéssel. A fehér mintát otthon, hőpréssel viszem fel. Minden pólót egyenként ellenőrzök.</p><p>A kiterített póló képe látványterv. A szabást a viselés közben készült fotón nézheted meg.</p></details>
    <details><summary>Kezelési útmutató</summary><p>A nyomat védelméért kifordítva, 30 °C-on mosd. Levegőn szárítsd, és ne vasald közvetlenül a mintát.</p></details>
@@ -80,7 +80,7 @@ const rows=[...document.querySelectorAll<HTMLTableRowElement>('tbody tr')];
 input.oninput=()=>{
  const width=input.valueAsNumber;
  const best=rows.reduce((a,b)=>Math.abs(+a.dataset.width!-width)<=Math.abs(+b.dataset.width!-width)?a:b);
- const valid=width>=46&&width<=83.5;
+ const valid=width>=Number(rows[0].dataset.width)-2.5&&width<=Number(rows[rows.length-1].dataset.width)+2.5;
  rows.forEach(row=>row.classList.toggle('match',valid&&row===best));
  document.querySelector('output')!.textContent=!input.value?'':valid?'A legközelebbi méret szélesség alapján: '+best.cells[0].textContent+' ('+best.cells[1].textContent+' cm).':'Ez a szélesség a mérettáblázat tartományán kívül esik.';
 };
